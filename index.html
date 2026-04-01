@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pembayaran Space</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3') no-repeat center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* overlay gelap */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+}
+
+/* container */
+.container {
+    position: relative;
+    background: rgba(0,0,0,0.6);
+    padding: 25px;
+    border-radius: 15px;
+    width: 340px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 25px rgba(0,0,255,0.5);
+    animation: fadeIn 1s ease;
+}
+
+h1 {
+    color: #00e5ff;
+    margin-bottom: 15px;
+}
+
+/* box pembayaran */
+.box {
+    background: rgba(255,255,255,0.05);
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #00e5ff;
+}
+
+.number {
+    color: #00e5ff;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* tombol */
+button {
+    margin-top: 6px;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    background: #00e5ff;
+    color: black;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00bcd4;
+}
+
+/* upload */
+.upload {
+    margin-top: 15px;
+}
+
+input[type="file"] {
+    margin-top: 8px;
+    color: white;
+}
+
+/* footer */
+.footer {
+    margin-top: 15px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* animasi */
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🚀 Pembayaran</h1>
+
+    <div class="box">
+        <div>DANA</div>
+        <div class="number" id="dana">083861426415</div>
+        <button onclick="copyText('dana')">Salin</button>
+    </div>
+
+    <div class="box">
+        <div>GOPAY</div>
+        <div class="number" id="gopay">083861426415</div>
+        <button onclick="copyText('gopay')">Salin</button>
+    </div>
+
+    <div class="box">
+        <div>QRIS</div>
+        <div>EROR ❌</div>
+    </div>
+
+    <div class="upload">
+        <p>sertakan foto bukti pembayaran di bawah ini ka👇</p>
+        <input type="file" accept="image/*">
+    </div>
+
+    <div class="footer">
+        website created by Salman on April 1, 2026
+    </div>
+</div>
+
+<script>
+function copyText(id) {
+    let text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text);
+    alert("Disalin: " + text);
+}
+</script>
+
+</body>
+</html>
